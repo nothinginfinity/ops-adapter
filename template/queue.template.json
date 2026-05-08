@@ -1,0 +1,9 @@
+{
+  "_instructions": "Replace this file with your command. Pushing this file triggers the {adapter-name} workflow.",
+  "op": "{operation_name}",
+  "requested_by": "{agent_cid}",
+  "timestamp": "{ISO-8601}",
+  "_ops_available": [
+    "list your adapter ops here"
+  ]
+}

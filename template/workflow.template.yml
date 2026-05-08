@@ -1,0 +1,58 @@
+# Ops Adapter Workflow Template
+# Replace all {PLACEHOLDERS} before using.
+
+name: {ADAPTER_NAME} Ops
+
+on:
+  push:
+    paths:
+      - 'spaces/{adapter-name}/queue.json'
+
+jobs:
+  run-op:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run operation
+        uses: actions/github-script@v7
+        env:
+          {SERVICE}_TOKEN: ${{ secrets.{SERVICE}_TOKEN }}
+        with:
+          script: |
+            const fs = require('fs');
+            const https = require('https');
+
+            const queue = JSON.parse(fs.readFileSync('spaces/{adapter-name}/queue.json', 'utf8'));
+            const token = process.env.{SERVICE}_TOKEN;
+
+            if (!token) throw new Error('{SERVICE}_TOKEN secret is not set. Add it in repo Settings → Secrets → Actions.');
+
+            // TODO: implement your API call logic here
+            // Use the https module or fetch to call your service API
+            // Read queue.op to determine which operation to run
+            // Build a result object with at minimum: { op, status, requested_by, completed_at, error }
+
+            let result = {
+              op: queue.op,
+              status: 'error',
+              error: 'Not implemented',
+              requested_by: queue.requested_by || 'unknown',
+              completed_at: new Date().toISOString()
+            };
+
+            // --- YOUR LOGIC HERE ---
+
+            fs.writeFileSync('spaces/{adapter-name}/result.json', JSON.stringify(result, null, 2));
+
+      - name: Commit result
+        run: |
+          git config user.name "{adapter-name}[bot]"
+          git config user.email "{adapter-name}@nothinginfinity.bot"
+          git add spaces/{adapter-name}/result.json
+          git diff --cached --quiet || git commit -m "chore({adapter-name}): write result [skip ci]"
+          git push

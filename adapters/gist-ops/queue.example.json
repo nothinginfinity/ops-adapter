@@ -1,0 +1,41 @@
+{
+  "_comment": "Examples for all 4 gist-ops operations. Copy one block into spaces/gist-ops/queue.json to run it.",
+
+  "create_gist_example": {
+    "op": "create_gist",
+    "description": "My gist description",
+    "public": false,
+    "files": {
+      "example.md": {
+        "content": "# Hello\nThis is my gist content."
+      }
+    },
+    "requested_by": "bob/c2/jared",
+    "timestamp": "2026-05-08T00:00:00Z"
+  },
+
+  "update_gist_example": {
+    "op": "update_gist",
+    "gist_id": "YOUR_GIST_ID_HERE",
+    "files": {
+      "example.md": {
+        "content": "# Updated content"
+      }
+    },
+    "requested_by": "bob/c2/jared",
+    "timestamp": "2026-05-08T00:00:00Z"
+  },
+
+  "get_gist_example": {
+    "op": "get_gist",
+    "gist_id": "YOUR_GIST_ID_HERE",
+    "requested_by": "bob/c2/jared",
+    "timestamp": "2026-05-08T00:00:00Z"
+  },
+
+  "list_gists_example": {
+    "op": "list_gists",
+    "requested_by": "bob/c2/jared",
+    "timestamp": "2026-05-08T00:00:00Z"
+  }
+}
